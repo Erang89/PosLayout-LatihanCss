@@ -1,0 +1,139 @@
+html, body
+{
+    height: 100vh;
+    padding: 0px;
+    margin: 0px;
+}
+
+body{
+    background:  rgb(228 234 246);
+}
+
+.kotak
+{
+    border: 0px solid rgba(227, 220, 220, 0.077);
+    padding: 10px;
+    border-radius: 5px;
+    background: white;
+}
+
+
+#layout
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr 280px 200px;
+    grid-template-rows: 150px 1fr 1fr 200px 30px; 
+    grid-template-areas:
+       "d6 d4 d2 d2"
+       "d1 d1 d2 d2"
+       "d1 d1 d2 d2"
+       "d1 d1 d3 d3"
+       "d5 d5 d5 d5"
+       ;
+    gap: 8px;
+    height: 100%;
+}
+
+#layout > div
+{
+    border-radius: 10px;
+}
+
+.item_detail_container{ grid-area: d1;}
+.menus_container{ grid-area: d2;}
+.item_menus_container{ grid-area: d3;}
+.customer_info_container{ grid-area: d4;}
+.cashier_info_container{ grid-area: d5;}
+.total_info_container{ grid-area: d6;}
+
+
+.menus, .item_menus
+{
+    background-color: red;
+    width: 200px !important;
+}
+
+.menu_button
+{
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border: 1px solid rgb(225 212 212 / 79%);
+    width: 134px;
+    margin-bottom: 10px;
+    float: left;
+    margin-right: 10px;
+    padding-left: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #f7f7f7;
+}
+.menu_button:hover
+{
+   opacity: 0.5;
+}
+
+
+.flex-column
+{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.h-100{height: 100%;}
+
+.scroll-y
+{
+    overflow-y: scroll;
+     scrollbar-width: none; 
+    
+    /* Untuk Internet Explorer dan Edge versi lama */
+    -ms-overflow-style: none; 
+}
+
+.scroll-y::-webkit-scrollbar {
+    display: none; 
+}
+
+.button-box{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;
+}
+
+.bill-item-row{
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    border: 1px solid rgb(198, 197, 197);
+    margin-bottom: 8px;
+    padding: 5px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.cashier_info_container
+{
+    display: flex;
+}
+
+.cashir-info-item{
+    margin-right: 30px;
+}
+.cashir-info-item > label
+{
+    color: rgb(117, 116, 116);
+}
+
+
+.total_info_container > div{
+    display: flex;
+    border-bottom: 1px solid rgba(146, 144, 144, 0.357);
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+
+.total_info_container > div .label{width: 100%;}
+.grand-total{ display: flex; align-items: end;}
+.grand-total .value{font-size: 38px; font-weight: 700;}

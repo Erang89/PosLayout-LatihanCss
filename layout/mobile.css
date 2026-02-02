@@ -1,0 +1,41 @@
+@media screen and (max-width: 480px) and (orientation: portrait) {
+    
+    #layout
+    {
+        display: grid;
+        grid-template-columns: 1fr; 
+        grid-template-rows: 50px 80px 1fr 200px 30px; 
+        grid-template-areas:
+        "d6"
+        "d4"
+        "d1"
+        "d2"
+        "d5";
+        gap: 8px;
+        height: 100%;
+    }
+
+    .item_detail_container{ grid-area: d1;}
+    .menus_container{ grid-area: d2;}
+    .item_menus_container{ display: none;}
+    .customer_info_container{ grid-area: d4;}
+    .cashier_info_container{ grid-area: d5;}
+    .total_info_container{ grid-area: d6;}
+}
+
+
+@media screen and (max-height: 480px) and (orientation: landscape) {
+    #layout {
+         grid-template-columns: 1fr 1fr 100px 80px;
+         grid-template-rows: 80px 1fr 1fr 0px 30px; 
+         grid-template-areas:
+            "d6 d4 d2 d2"
+            "d1 d1 d2 d2"
+            "d1 d1 d2 d2"
+            "d1 d1 d2 d2"
+            "d5 d5 d5 d5"
+            ;
+    }
+
+    .item_menus_container{ display: none;}
+}
